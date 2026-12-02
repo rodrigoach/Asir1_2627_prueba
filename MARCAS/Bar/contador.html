@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta Atrás - La Bodega</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      /* Fondo oscuro festivo (puedes cambiar la URL por una foto local de tu carpeta) */
+      background: linear-gradient(rgba(15, 15, 20, 0.78), rgba(15, 15, 20, 0.88)),
+                  url('https://unsplash.com') center/cover no-repeat;
+    }
+
+    /* BARRA DE NAVEGACIÓN SUPERIOR */
+    nav {
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #f5b041;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s;
+      text-transform: capitalize;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.activo {
+      color: #f5b041;
+      font-weight: bold;
+    }
+
+    /* CONTENEDOR CENTRAL DEL CONTADOR */
+    .contenedor-central {
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 850px;
+      width: 90%;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: rgba(245, 176, 65, 0.2);
+      color: #f5b041;
+      border: 1px solid #f5b041;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    p.subtitulo {
+      font-size: 1.15rem;
+      color: #cccccc;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    /* CAJAS DEL CONTADOR */
+    .contador {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .caja-tiempo {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 25px 20px;
+      min-width: 140px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .numero {
+      display: block;
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .caja-tiempo.destacado .numero {
+      color: #f5b041;
+    }
+
+    .texto-tiempo {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #bbbbbb;
+    }
+
+    /* BOTÓN VOLVER */
+    .btn-volver {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 12px 30px;
+      background-color: #f5b041;
+      color: #111111;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+
+    .btn-volver:hover {
+      background-color: #f8c471;
+      transform: translateY(-2px);
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #888888;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    /* ADAPTACIÓN A MÓVIL */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .caja-tiempo {
+        min-width: 110px;
+        padding: 18px 10px;
+      }
+      .numero {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENLACES DE NAVEGACIÓN -->
+  <nav>
+    <a href="bar.html" class="logo">LA BODEGA</a>
+    <ul class="nav-links">
+      <li><a href="bar.html">bar</a></li>
+      <li><a href="ubicacion.html">ubicación</a></li>
+      <li><a href="carta.html">carta</a></li>
+      <li><a href="nochevieja.html">noche vieja</a></li>
+      <li><a href="contador.html" class="activo">contador</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENIDO EN MEDIO -->
+  <main class="contenedor-central">
+    <span class="etiqueta">31 DE DICIEMBRE DE 2026 · 13:00H</span>
+    <h1>Tardeo de Nochevieja</h1>
+    <p class="subtitulo">
+      Despide el año con nosotros en Carabanchel. Cañas bien tiradas, vermut, tapas y el mejor ambiente antes de cenar.
+    </p>
+
+    <div class="contador" id="contador">
+      <div class="caja-tiempo">
+        <span class="numero" id="dias">00</span>
+        <span class="texto-tiempo">Días</span>
+      </div>
+      <div class="caja-tiempo">
+        <span class="numero" id="horas">00</span>
+        <span class="texto-tiempo">Horas</span>
+      </div>
+      <div class="caja-tiempo">
+        <span class="numero" id="minutos">00</span>
+        <span class="texto-tiempo">Minutos</span>
+      </div>
+      <div class="caja-tiempo destacado">
+        <span class="numero" id="segundos">00</span>
+        <span class="texto-tiempo">Segundos</span>
+      </div>
+    </div>
+
+    
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    La Bodega · Av. de Carabanchel Alto, Madrid
+  </footer>
+
+  <!-- LÓGICA DEL CONTADOR -->
+  <script>
+    const fechaTardeo = new Date("December 31, 2026 13:00:00").getTime();
+
+    const intervalo = setInterval(function() {
+      const ahora = new Date().getTime();
+      const distancia = fechaTardeo - ahora;
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      document.getElementById("dias").innerText = dias < 10 ? "0" + dias : dias;
+      document.getElementById("horas").innerText = horas < 10 ? "0" + horas : horas;
+      document.getElementById("minutos").innerText = minutos < 10 ? "0" + minutos : minutos;
+      document.getElementById("segundos").innerText = segundos < 10 ? "0" + segundos : segundos;
+
+      if (distancia < 0) {
+        clearInterval(intervalo);
+        document.getElementById("contador").innerHTML = 
+          "<h2 style='color: #f5b041;'>🥂 ¡Ya estamos celebrando el Tardeo en La Bodega!</h2>";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
